@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/views.css">
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
   <header class="app-header">
@@ -22,13 +23,13 @@
       <button type="button" data-action="import">Import backup</button>
     </nav>
   </header>
-
+ 
   <main id="view" tabindex="-1"></main>
-
+ 
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
-
+ 
   <input id="import-file" type="file" accept="application/json,.json" hidden>
-
+ 
   <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
     <form method="dialog">
       <h2 id="confirm-title" class="dialog-title"></h2>
@@ -39,7 +40,7 @@
       </div>
     </form>
   </dialog>
-
+ 
   <dialog id="info-dialog" class="dialog" aria-labelledby="info-title">
     <form method="dialog">
       <h2 id="info-title" class="dialog-title"></h2>
@@ -49,7 +50,7 @@
       </div>
     </form>
   </dialog>
-
+ 
   <script src="js/date.js"></script>
   <script src="js/model.js"></script>
   <script src="js/storage.js"></script>
@@ -67,5 +68,16 @@
   <script src="js/view-form.js"></script>
   <script src="js/backup-actions.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then(reg => {
+          console.log('Service Worker registered');
+        }).catch(err => {
+          console.error('Service Worker registration failed:', err);
+        });
+      });
+    }
+  </script>
 </body>
 </html>

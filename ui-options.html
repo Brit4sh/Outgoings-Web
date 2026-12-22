@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outgoings — Mobile header options</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --surface: #ffffff;
+    --surface-2: #f2f4f7;
+    --on-surface: #1c1b1f;
+    --muted: #5d6068;
+    --primary: #1a73e8;
+    --on-primary: #ffffff;
+    --outline: #c5c8cf;
+    --danger: #b3261e;
+    --scrim: rgba(0, 0, 0, 0.45);
+    color-scheme: light dark;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0c0f;
+      --surface: #121316;
+      --surface-2: #1e2025;
+      --on-surface: #e6e1e5;
+      --muted: #a9adb5;
+      --primary: #8ab4f8;
+      --on-primary: #062e6f;
+      --outline: #44474e;
+      --danger: #f2b8b5;
+      --scrim: rgba(0, 0, 0, 0.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--on-surface); }
+  h1, h2, h3, p { margin: 0; }
+  .page { max-width: 980px; margin: 0 auto; padding: 28px 24px 48px; }
+  .page > header { margin-bottom: 24px; }
+  .page > header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  .page > header p { color: var(--muted); max-width: 680px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(390px, 1fr)); gap: 24px; align-items: start; }
+  .option { background: var(--surface); border: 1px solid var(--outline); border-radius: 20px; padding: 16px 16px 20px; }
+  .option h2 { font-size: 1.05rem; margin-bottom: 2px; }
+  .option .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; line-height: 1.4; }
+  .device {
+    width: 360px; max-width: 100%; height: 580px; margin: 0 auto 14px;
+    border: 1px solid var(--outline); border-radius: 28px; overflow: hidden;
+    background: var(--surface); position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .screen { height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .bar {
+    min-height: 56px; padding: 0 8px 0 16px; flex: 0 0 auto;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--primary); color: var(--on-primary);
+  }
+  .bar h1 { font-size: 1.3rem; font-weight: 600; flex: 1; line-height: 1.2; }
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+    color: inherit; font-size: 1.35rem; cursor: pointer; display: grid; place-items: center;
+    font-family: inherit; line-height: 1;
+  }
+  .icon-btn:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+  .bar .text-btn {
+    border: 0; border-radius: 999px; min-height: 44px; padding: 0 12px; cursor: pointer;
+    background: transparent; color: inherit; font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .bar .text-btn:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+  .content { flex: 1 1 auto; overflow: hidden; padding: 16px 16px 12px; background: var(--surface); }
+  .content h2 { font-size: 1.35rem; margin-bottom: 12px; }
+  .debit { background: var(--surface-2); border: 1px solid var(--outline); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .debit-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .payee { font-weight: 600; }
+  .price { font-weight: 700; }
+  .meta { color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+  .fab {
+    position: absolute; right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%;
+    border: 0; background: var(--primary); color: var(--on-primary); font-size: 1.7rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); display: grid; place-items: center;
+  }
+  .scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 5; }
+  .scrim.is-open { opacity: 1; pointer-events: auto; }
+  .panel { position: absolute; z-index: 6; background: var(--surface); color: var(--on-surface); transition: transform 0.2s, opacity 0.2s; }
+  .panel:not(.is-open) { pointer-events: none; }
+  .drawer {
+    top: 0; right: 0; bottom: 0; width: 78%; padding: 10px 10px 16px;
+    border-left: 1px solid var(--outline); transform: translateX(102%); display: flex; flex-direction: column;
+  }
+  .drawer.is-open { transform: translateX(0); }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 8px 8px; }
+  .drawer-head strong { font-size: 1.05rem; }
+  .menu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px;
+    color: inherit; text-decoration: none; border: 0; background: transparent; font: inherit; cursor: pointer; width: 100%; text-align: left;
+  }
+  .menu-item:hover { background: var(--surface-2); }
+  .menu-item.active { background: color-mix(in srgb, var(--primary) 24%, transparent); font-weight: 600; }
+  .menu-item .ico { width: 24px; text-align: center; font-size: 1.05rem; }
+  .divider { height: 1px; background: var(--outline); margin: 8px 4px; }
+  .note { color: var(--muted); font-size: 0.72rem; padding: 6px 8px 0; }
+  .popover {
+    top: 60px; left: 8px; right: 8px; border-radius: 16px; border: 1px solid var(--outline);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38); padding: 6px; opacity: 0; transform: translateY(-6px);
+  }
+  .popover.is-open { opacity: 1; transform: translateY(0); }
+  .sheet {
+    left: 0; right: 0; bottom: 0; border-radius: 20px 20px 0 0; border-top: 1px solid var(--outline);
+    padding: 8px 12px 16px; transform: translateY(102%); background: var(--surface-2);
+  }
+  .sheet.is-open { transform: translateY(0); }
+  .grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--outline); margin: 0 auto 10px; }
+  .sheet h3 { font-size: 0.95rem; margin: 2px 4px 10px; }
+  .sheet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .sheet-item {
+    min-height: 64px; border-radius: 14px; border: 1px solid var(--outline); background: var(--surface);
+    color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; font-size: 0.8rem; padding: 6px;
+  }
+  .sheet-item .ico { font-size: 1.15rem; }
+  .bottom-nav {
+    flex: 0 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: 64px;
+    background: var(--surface-2); border-top: 1px solid var(--outline);
+  }
+  .bottom-nav button {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 0.68rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+  }
+  .bottom-nav button .ico { font-size: 1.15rem; }
+  .bottom-nav button.active { color: var(--primary); font-weight: 600; }
+  .device.with-bottom .fab { bottom: 80px; }
+  .device.with-bottom .content { padding-bottom: 8px; }
+  .chip { display: inline-block; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--outline); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  .pros { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+  .pros strong { color: var(--on-surface); }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Mobile header alternatives</h1>
+    <p>Four ways to replace the wrapping header nav on small screens. Each example is a live 360px mockup — click the menu button in a device to open or close it. The colours match the app's current light and dark themes.</p>
+  </header>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="option">
+      <h2>A · Side drawer <span class="chip">Hamburger</span></h2>
+      <p class="sub">Title and ☰ button in the bar. Menu slides in from the right with primary routes and backup actions grouped together.</p>
+      <div class="device" data-device>
+        <div class="screen">
+          <header class="bar">
+            <h1>Outgoings</h1>
+            <button class="icon-btn" type="button" aria-label="Open menu" aria-expanded="true" data-panel="a-drawer">☰</button>
+          </header>
+          <main class="content">
+            <h2>Debits</h2>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🏠 Rent</span><span class="price">£100.00</span></div>
+              <div class="meta">Due today · Every month</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">📱 Mobile</span><span class="price">£40.00</span></div>
+              <div class="meta">Due on 15th · Every 3 months</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🚗 Car tax</span><span class="price">£50.00</span></div>
+              <div class="meta">Due on 20th · Every 6 months</div>
+            </div>
+          </main>
+          <button class="fab" type="button" aria-label="Add debit">＋</button>
+          <div class="scrim is-open"></div>
+          <aside class="panel drawer is-open" id="a-drawer" aria-label="Menu">
+            <div class="drawer-head">
+              <strong>Menu</strong>
+              <button class="icon-btn" type="button" aria-label="Close menu" data-close>✕</button>
+            </div>
+            <nav class="menu-list" aria-label="Main">
+              <a class="menu-item" href="#"><span class="ico">📊</span>Results</a>
+              <a class="menu-item" href="#"><span class="ico">⚙️</span>Settings</a>
+              <a class="menu-item" href="#"><span class="ico">❓</span>Help</a>
+              <div class="divider"></div>
+              <button class="menu-item" type="button"><span class="ico">ℹ️</span>About</button>
+              <button class="menu-item" type="button"><span class="ico">⬇️</span>Create backup</button>
+              <button class="menu-item" type="button"><span class="ico">⬆️</span>Import backup</button>
+            </nav>
+            <p class="note">Backdrop or ✕ closes the drawer.</p>
+          </aside>
+        </div>
+      </div>
+      <ul class="pros">
+        <li><strong>Pros:</strong> familiar pattern; title stays clear; scales if more items are added; groups routes and utilities neatly.</li>
+        <li><strong>Cons:</strong> all navigation is hidden until tapped; needs focus trapping, Esc/backdrop close and animation work.</li>
+      </ul>
+    </section>
+
+    <!-- B -->
+    <section class="option">
+      <h2>B · Bottom tabs + More sheet <span class="chip">App-like</span></h2>
+      <p class="sub">Top bar is just the title. Debits, Results, Settings and More sit in a fixed bottom bar; More opens a sheet for Help, About and backup actions.</p>
+      <div class="device with-bottom" data-device>
+        <div class="screen">
+          <header class="bar">
+            <h1>Outgoings</h1>
+          </header>
+          <main class="content">
+            <h2>Debits</h2>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🏠 Rent</span><span class="price">£100.00</span></div>
+              <div class="meta">Due today · Every month</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">📱 Mobile</span><span class="price">£40.00</span></div>
+              <div class="meta">Due on 15th · Every 3 months</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🚗 Car tax</span><span class="price">£50.00</span></div>
+              <div class="meta">Due on 20th · Every 6 months</div>
+            </div>
+          </main>
+          <button class="fab" type="button" aria-label="Add debit">＋</button>
+          <nav class="bottom-nav" aria-label="Main">
+            <button type="button" class="active" aria-current="page"><span class="ico">🏠</span>Debits</button>
+            <button type="button"><span class="ico">📊</span>Results</button>
+            <button type="button"><span class="ico">⚙️</span>Settings</button>
+            <button type="button" aria-expanded="false" data-panel="b-sheet"><span class="ico">⋯</span>More</button>
+          </nav>
+          <div class="scrim"></div>
+          <section class="panel sheet" id="b-sheet" aria-label="More">
+            <div class="grabber"></div>
+            <h3>More</h3>
+            <div class="sheet-grid">
+              <button class="sheet-item" type="button"><span class="ico">❓</span>Help</button>
+              <button class="sheet-item" type="button"><span class="ico">ℹ️</span>About</button>
+              <button class="sheet-item" type="button"><span class="ico">⬇️</span>Create backup</button>
+              <button class="sheet-item" type="button"><span class="ico">⬆️</span>Import backup</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <ul class="pros">
+        <li><strong>Pros:</strong> main sections always visible and thumb-friendly; header becomes very clean; feels like a native app.</li>
+        <li><strong>Cons:</strong> takes vertical space; FAB must move up; backup/import are two taps away; biggest structural change.</li>
+      </ul>
+    </section>
+
+    <!-- C -->
+    <section class="option">
+      <h2>C · Compact popover menu <span class="chip">Overflow</span></h2>
+      <p class="sub">Title plus a “⋮” or “Menu” button. All six links drop down as a compact list directly under the header. Closest to the original Android overflow menu.</p>
+      <div class="device" data-device>
+        <div class="screen">
+          <header class="bar">
+            <h1>Outgoings</h1>
+            <button class="icon-btn" type="button" aria-label="Open menu" aria-expanded="true" data-panel="c-pop">⋮</button>
+          </header>
+          <main class="content">
+            <h2>Debits</h2>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🏠 Rent</span><span class="price">£100.00</span></div>
+              <div class="meta">Due today · Every month</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">📱 Mobile</span><span class="price">£40.00</span></div>
+              <div class="meta">Due on 15th · Every 3 months</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🚗 Car tax</span><span class="price">£50.00</span></div>
+              <div class="meta">Due on 20th · Every 6 months</div>
+            </div>
+          </main>
+          <button class="fab" type="button" aria-label="Add debit">＋</button>
+          <div class="scrim is-open"></div>
+          <nav class="panel popover is-open" id="c-pop" aria-label="Main">
+            <div class="menu-list">
+              <a class="menu-item" href="#"><span class="ico">📊</span>Results</a>
+              <a class="menu-item" href="#"><span class="ico">⚙️</span>Settings</a>
+              <a class="menu-item" href="#"><span class="ico">❓</span>Help</a>
+              <div class="divider"></div>
+              <button class="menu-item" type="button"><span class="ico">ℹ️</span>About</button>
+              <button class="menu-item" type="button"><span class="ico">⬇️</span>Create backup</button>
+              <button class="menu-item" type="button"><span class="ico">⬆️</span>Import backup</button>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <ul class="pros">
+        <li><strong>Pros:</strong> smallest change to existing layout and JS; no drawer or bottom bar; keeps all current routes in one place.</li>
+        <li><strong>Cons:</strong> navigation still hidden; tall popover covers the list; less thumb-friendly at the top of a phone.</li>
+      </ul>
+    </section>
+
+    <!-- D -->
+    <section class="option">
+      <h2>D · Menu button + bottom sheet <span class="chip">Big targets</span></h2>
+      <p class="sub">Title plus ☰ opens a grid of six large icon tiles from the bottom. Everything is visible at once and easy to reach with a thumb.</p>
+      <div class="device" data-device>
+        <div class="screen">
+          <header class="bar">
+            <h1>Outgoings</h1>
+            <button class="icon-btn" type="button" aria-label="Open menu" aria-expanded="true" data-panel="d-sheet">☰</button>
+          </header>
+          <main class="content">
+            <h2>Debits</h2>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🏠 Rent</span><span class="price">£100.00</span></div>
+              <div class="meta">Due today · Every month</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">📱 Mobile</span><span class="price">£40.00</span></div>
+              <div class="meta">Due on 15th · Every 3 months</div>
+            </div>
+            <div class="debit">
+              <div class="debit-row"><span class="payee">🚗 Car tax</span><span class="price">£50.00</span></div>
+              <div class="meta">Due on 20th · Every 6 months</div>
+            </div>
+          </main>
+          <button class="fab" type="button" aria-label="Add debit">＋</button>
+          <div class="scrim is-open"></div>
+          <section class="panel sheet is-open" id="d-sheet" aria-label="Menu">
+            <div class="grabber"></div>
+            <h3>Go to</h3>
+            <div class="sheet-grid">
+              <button class="sheet-item" type="button"><span class="ico">📊</span>Results</button>
+              <button class="sheet-item" type="button"><span class="ico">⚙️</span>Settings</button>
+              <button class="sheet-item" type="button"><span class="ico">❓</span>Help</button>
+              <button class="sheet-item" type="button"><span class="ico">ℹ️</span>About</button>
+              <button class="sheet-item" type="button"><span class="ico">⬇️</span>Create backup</button>
+              <button class="sheet-item" type="button"><span class="ico">⬆️</span>Import backup</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <ul class="pros">
+        <li><strong>Pros:</strong> all six actions visible at once; large 64px touch tiles; easy thumb reach; no long scrolling menu.</li>
+        <li><strong>Cons:</strong> sheet covers the lower half of the screen; needs focus/escape handling; still one tap to reveal navigation.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script>
+  function closeDevice(device) {
+    device.querySelectorAll(".panel").forEach((panel) => panel.classList.remove("is-open"));
+    device.querySelectorAll(".scrim").forEach((scrim) => scrim.classList.remove("is-open"));
+    device.querySelectorAll("[data-panel]").forEach((button) => button.setAttribute("aria-expanded", "false"));
+  }
+
+  document.querySelectorAll("[data-panel]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const device = button.closest("[data-device]");
+      const panel = device.querySelector("#" + button.dataset.panel);
+      const wasOpen = panel.classList.contains("is-open");
+      closeDevice(device);
+      if (!wasOpen) {
+        panel.classList.add("is-open");
+        device.querySelector(".scrim").classList.add("is-open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-close]").forEach((button) => {
+    button.addEventListener("click", () => closeDevice(button.closest("[data-device]")));
+  });
+
+  document.querySelectorAll(".scrim").forEach((scrim) => {
+    scrim.addEventListener("click", () => closeDevice(scrim.closest("[data-device]")));
+  });
+</script>
+</body>
+</html>
