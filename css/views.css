@@ -1,0 +1,108 @@
+.screen {
+  display: grid;
+  gap: 1rem;
+}
+
+.screen-title {
+  font-size: 1.5rem;
+}
+
+.debit-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.debit-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--outline);
+  border-radius: 0.75rem;
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.debit-card:hover {
+  border-color: var(--primary);
+}
+
+.debit-card:active {
+  transform: translateY(1px);
+}
+
+.debit-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.debit-payee {
+  font-size: 1.2rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.debit-price {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.debit-due {
+  color: color-mix(in srgb, var(--on-surface) 70%, transparent);
+}
+
+.debit-freq {
+  font-size: 0.875rem;
+  text-align: right;
+  color: color-mix(in srgb, var(--on-surface) 70%, transparent);
+}
+
+.chart {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.chart text {
+  fill: var(--on-surface);
+  font-family: inherit;
+}
+
+.chart .centre-top {
+  font-size: 13px;
+  fill: color-mix(in srgb, var(--on-surface) 75%, transparent);
+}
+
+.chart .centre-bottom {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chart .legend-label,
+.chart .legend-value,
+.chart .chart-empty {
+  font-size: 14px;
+}
+
+.chart .legend-value {
+  font-weight: 600;
+}
+
+.chart .negative {
+  fill: var(--danger);
+}
+
+.welcome { justify-items: center; gap: 1rem; padding: 2rem 0; text-align: center; }
+.welcome-art { font-size: 4.5rem; line-height: 1; }
+.welcome-title { font-size: 1.5rem; }
+.welcome-text { max-width: min(28rem, 100%); color: color-mix(in srgb, var(--on-surface) 75%, transparent); }
+.welcome-dots { display: flex; gap: 0.5rem; }
+.welcome-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--outline); }
+.welcome-dots .dot.active { background: var(--primary); }
+.welcome-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+.help-body { display: grid; gap: 0.5rem; max-width: min(42rem, 100%); line-height: 1.6; }
+.help-body h3 { margin-top: 0.5rem; font-size: 1.1rem; }

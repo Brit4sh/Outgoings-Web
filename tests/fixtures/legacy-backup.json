@@ -1,0 +1,5 @@
+[
+  {"ID":7,"Due_on":1781524800,"Notes":"Phone","Price":12.5,"Amount_left":25,"Expires":"30th","Payee":"Mobile","Archived":0,"Frequency":3},
+  {"ID":8,"Due_on":1781524800,"Notes":"","Price":100,"Amount_left":0,"Expires":"","Payee":"Old rent","Archived":1,"Frequency":1},
+  {"ID":7,"Due_on":1781524800,"Notes":null,"Price":0,"Amount_left":-5,"Expires":7,"Payee":"Duplicate id","Archived":0,"Frequency":0}
+]

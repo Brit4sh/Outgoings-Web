@@ -1,0 +1,1 @@
+[{"id":1,"payee":"<img src=x onerror=\"window.__xss=1\">","price":5,"dueOn":"2026-12-22","notes":"<script>window.__xss=2</script>"}]

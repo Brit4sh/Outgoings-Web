@@ -1,0 +1,5 @@
+[
+  {"id":1,"payee":"Rent","price":100,"dueOn":"2026-12-22","frequencyMonths":1,"amountLeft":600,"expires":"30th","notes":"Add some notes"},
+  {"id":2,"payee":"Mobile","price":40.5,"dueOn":"2027-01-15","frequencyMonths":1,"amountLeft":0,"expires":"","notes":""},
+  {"id":5,"payee":"Car Tax","price":125.5,"dueOn":"2027-06-22","frequencyMonths":3,"amountLeft":25.5,"expires":"30th","notes":"note"}
+]

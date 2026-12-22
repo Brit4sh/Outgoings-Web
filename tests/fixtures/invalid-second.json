@@ -1,0 +1,4 @@
+[
+  {"id":1,"payee":"Good","price":1},
+  {"id":2,"payee":"Bad","price":"2"}
+]

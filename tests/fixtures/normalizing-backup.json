@@ -1,0 +1,6 @@
+[
+  {"id":0,"payee":"No Id","price":1},
+  {"id":"7","price":2,"dueOn":"2027-01-02","frequencyMonths":"6","amountLeft":"5","expires":12,"notes":null},
+  {"id":3,"payee":"Zero Price","price":0,"frequencyMonths":0,"amountLeft":-4,"expires":"","notes":" kept ","extra":"drop"},
+  {"id":2.5,"payee":"Float Id","price":3.5,"dueOn":"2024-02-29","frequencyMonths":12,"amountLeft":12.5}
+]

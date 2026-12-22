@@ -1,0 +1,103 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 85%, black);
+}
+
+.btn-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--danger) 85%, black);
+}
+
+.dialog {
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--on-surface);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+}
+
+.dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.dialog-title { margin-bottom: 0.5rem; font-size: 1.15rem; }
+.dialog-message { margin-bottom: 1.25rem; white-space: pre-line; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.empty-state {
+  display: grid;
+  gap: 0.35rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: color-mix(in srgb, var(--on-surface) 75%, transparent);
+}
+
+.empty-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.fab {
+  position: fixed;
+  right: max(1rem, calc((100vw - 720px) / 2 + 1rem));
+  bottom: 1.5rem;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+
+.fab:hover {
+  background: color-mix(in srgb, var(--primary) 88%, black);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--on-surface);
+  outline-offset: 3px;
+}
