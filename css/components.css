@@ -101,3 +101,7 @@
   outline: 2px solid var(--on-surface);
   outline-offset: 3px;
 }
+
+@media (max-width: 640px) {
+  .fab { bottom: calc(64px + env(safe-area-inset-bottom) + 1rem); }
+}

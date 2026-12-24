@@ -92,6 +92,7 @@ Line counts are estimates; the cap is 150.
 | `js/view-welcome.js` | 4 slides, dots, Skip/Next/GOT IT, `welcomeSeen` flag | 105 |
 | `js/view-info.js` | Help text and About content | 70 |
 | `js/backup-actions.js` | Create/import backup DOM actions and toasts | 45 |
+| `js/mobile-nav.js` | Mobile bottom tabs, More sheet and active-tab sync | 55 |
 | `js/app.js` | Boot, routes, nav wiring, onboarding redirect, refresh-after-change | 110 |
 | `tests/check-lines.js` | Fails if any scanned file has more than 150 lines | 50 |
 | `tests/fake-storage.js` | In-memory storage backend, `iso(y,m,d)` and `makeDebit(overrides)` fixtures | 65 |

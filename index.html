@@ -23,7 +23,14 @@
       <button type="button" data-action="import">Import backup</button>
     </nav>
   </header>
- 
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Main">
+    <a href="#/" data-tab="debits"><span class="ico" aria-hidden="true">🏠</span>Debits</a>
+    <a href="#/results" data-tab="results"><span class="ico" aria-hidden="true">📊</span>Results</a>
+    <a href="#/settings" data-tab="settings"><span class="ico" aria-hidden="true">⚙️</span>Settings</a>
+    <button type="button" data-tab="more" data-action="more" aria-haspopup="dialog" aria-controls="more-sheet" aria-expanded="false"><span class="ico" aria-hidden="true">⋯</span>More</button>
+  </nav>
+
   <main id="view" tabindex="-1"></main>
  
   <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
@@ -41,6 +48,19 @@
     </form>
   </dialog>
  
+  <dialog id="more-sheet" class="sheet-dialog" aria-labelledby="more-title">
+    <div class="sheet-body">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <h2 id="more-title" class="sheet-title">More</h2>
+      <div class="sheet-grid">
+        <a class="sheet-item" href="#/help"><span class="ico" aria-hidden="true">❓</span>Help</a>
+        <button class="sheet-item" type="button" data-action="about"><span class="ico" aria-hidden="true">ℹ️</span>About</button>
+        <button class="sheet-item" type="button" data-action="export"><span class="ico" aria-hidden="true">⬇️</span>Create backup</button>
+        <button class="sheet-item" type="button" data-action="import"><span class="ico" aria-hidden="true">⬆️</span>Import backup</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="info-dialog" class="dialog" aria-labelledby="info-title">
     <form method="dialog">
       <h2 id="info-title" class="dialog-title"></h2>
@@ -50,7 +70,7 @@
       </div>
     </form>
   </dialog>
- 
+  
   <script src="js/date.js"></script>
   <script src="js/model.js"></script>
   <script src="js/storage.js"></script>
@@ -67,6 +87,7 @@
   <script src="js/form-fields.js"></script>
   <script src="js/view-form.js"></script>
   <script src="js/backup-actions.js"></script>
+  <script src="js/mobile-nav.js"></script>
   <script src="js/app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {

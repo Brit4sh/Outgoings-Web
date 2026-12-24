@@ -5,13 +5,13 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const ROUTES = [
-    { pattern: /^#\/$/, nav: null, render: (ctx) => O.ViewList.render(ctx) },
-    { pattern: /^#\/add$/, nav: null, render: (ctx) => O.ViewForm.add(ctx) },
-    { pattern: /^#\/edit\/(\d+)$/, nav: null, render: (ctx) => O.ViewForm.edit(ctx) },
-    { pattern: /^#\/results$/, nav: "results", render: (ctx) => O.ViewResults.render(ctx) },
-    { pattern: /^#\/settings$/, nav: "settings", render: (ctx) => O.ViewSettings.render(ctx) },
+    { pattern: /^#\/$/, nav: null, tab: "debits", render: (ctx) => O.ViewList.render(ctx) },
+    { pattern: /^#\/add$/, nav: null, tab: "debits", render: (ctx) => O.ViewForm.add(ctx) },
+    { pattern: /^#\/edit\/(\d+)$/, nav: null, tab: "debits", render: (ctx) => O.ViewForm.edit(ctx) },
+    { pattern: /^#\/results$/, nav: "results", tab: "results", render: (ctx) => O.ViewResults.render(ctx) },
+    { pattern: /^#\/settings$/, nav: "settings", tab: "settings", render: (ctx) => O.ViewSettings.render(ctx) },
     { pattern: /^#\/welcome$/, nav: null, hideNav: true, render: (ctx) => O.ViewWelcome.render(ctx) },
-    { pattern: /^#\/help$/, nav: "help", render: (ctx) => O.ViewInfo.render(ctx) },
+    { pattern: /^#\/help$/, nav: "help", tab: "more", render: (ctx) => O.ViewInfo.render(ctx) },
   ];
 
   let started = false;
@@ -46,6 +46,7 @@
       if (link.dataset.nav === route.nav) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
+    O.MobileNav.setRoute(route);
     const ctx = {
       root: $("#view"),
       store: App.store,
@@ -83,19 +84,22 @@
     render();
   }
 
+  function handleAction(action) {
+    if (action === "about") {
+      O.UI.info(O.ViewInfo.about);
+    } else if (action === "export") {
+      O.BackupActions.createBackup(App.store);
+    } else if (action === "import") {
+      $("#import-file").click();
+    }
+  }
+
   function wireNav() {
     $("#nav").addEventListener("click", (event) => {
       const button = event.target.closest("button[data-action]");
-      if (!button) return;
-      const action = button.dataset.action;
-      if (action === "about") {
-        O.UI.info(O.ViewInfo.about);
-      } else if (action === "export") {
-        O.BackupActions.createBackup(App.store);
-      } else if (action === "import") {
-        $("#import-file").click();
-      }
+      if (button) handleAction(button.dataset.action);
     });
+    O.MobileNav.init(handleAction);
   }
 
   O.App = App;
